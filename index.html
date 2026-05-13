@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Devista — Creative Digital Studio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════ NOISE GRAIN ═══════════ -->
+  <div id="grain"></div>
+
+  <!-- ═══════════ CURSOR ═══════════ -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="cursor-text"></div>
+
+  <!-- ═══════════ LOADER ═══════════ -->
+  <div id="loader">
+    <div class="loader-bg-letters" aria-hidden="true">DEVISTA</div>
+    <div class="loader-content">
+      <div class="loader-logo-wrap">
+        <span class="ll" data-l="D">D</span>
+        <span class="ll" data-l="E">E</span>
+        <span class="ll" data-l="V">V</span>
+        <span class="ll" data-l="I">I</span>
+        <span class="ll" data-l="S">S</span>
+        <span class="ll" data-l="T">T</span>
+        <span class="ll" data-l="A">A</span>
+      </div>
+      <div class="loader-bar-outer">
+        <div class="loader-bar-fill" id="loaderBar"></div>
+      </div>
+      <div class="loader-bottom">
+        <span class="loader-pct" id="loaderPct">0</span>
+        <span class="loader-status" id="loaderStatus">Loading Experience</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav id="navbar">
+    <div class="nav-logo" data-page="home">Devista<span class="logo-dot">.</span></div>
+    <ul class="nav-links">
+      <li><button class="nav-btn" data-page="home">Home</button></li>
+      <li><button class="nav-btn" data-page="services">Services</button></li>
+      <li><button class="nav-btn" data-page="projects">Projects</button></li>
+      <li><button class="nav-btn" data-page="about">About</button></li>
+      <li><button class="nav-btn nav-contact-btn" data-page="contact">Contact</button></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon sun">☀</span>
+        <span class="theme-icon moon">☽</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mob-item" data-page="home">Home</button>
+    <button class="mob-item" data-page="services">Services</button>
+    <button class="mob-item" data-page="projects">Projects</button>
+    <button class="mob-item" data-page="about">About</button>
+    <button class="mob-item" data-page="contact">Contact</button>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       PAGES WRAPPER
+  ═══════════════════════════════════ -->
+  <div id="pages-wrapper">
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━
+         PAGE: HOME
+    ━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="page" id="page-home">
+
+      <!-- HERO -->
+      <section class="hero-section">
+        <div class="hero-orb orb-left"></div>
+        <div class="hero-orb orb-right"></div>
+        <div class="hero-grid-lines" aria-hidden="true">
+          <div class="hgl" style="left:25%"></div>
+          <div class="hgl" style="left:50%"></div>
+          <div class="hgl" style="left:75%"></div>
+        </div>
+        <div class="hero-inner">
+          <p class="hero-eyebrow"><span class="eyebrow-line"></span>Creative Digital Studio</p>
+          <h1 class="hero-h1">
+            <div class="h1-row"><span class="h1-word">We</span> <span class="h1-word">Build</span></div>
+            <div class="h1-row italic-row"><span class="h1-word italic">Extraordinary</span></div>
+            <div class="h1-row"><span class="h1-word">Websites</span><span class="h1-dot accent">.</span></div>
+          </h1>
+          <p class="hero-desc">Premium animated digital experiences crafted with obsessive attention to motion, detail, and craft. We make browsers feel like cinema.</p>
+          <div class="hero-actions">
+            <button class="cta-primary" data-page="projects">View Our Work <span class="cta-arrow">↗</span></button>
+            <button class="cta-ghost" data-page="contact">Start a Project</button>
+          </div>
+        </div>
+        <div class="hero-scroll-hint">
+          <div class="scroll-pill">
+            <div class="scroll-ball"></div>
+          </div>
+          <span>Scroll</span>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee-section">
+        <div class="marquee-track" id="marqueeTrack">
+          <div class="marquee-inner">
+            <span>Motion Design</span><span class="msep">◆</span>
+            <span>Scroll Magic</span><span class="msep">◆</span>
+            <span>GSAP Expert</span><span class="msep">◆</span>
+            <span>Awwwards Winning</span><span class="msep">◆</span>
+            <span>Premium Craft</span><span class="msep">◆</span>
+            <span>Digital Excellence</span><span class="msep">◆</span>
+            <span>Motion Design</span><span class="msep">◆</span>
+            <span>Scroll Magic</span><span class="msep">◆</span>
+            <span>GSAP Expert</span><span class="msep">◆</span>
+            <span>Awwwards Winning</span><span class="msep">◆</span>
+            <span>Premium Craft</span><span class="msep">◆</span>
+            <span>Digital Excellence</span><span class="msep">◆</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY US -->
+      <section class="why-section">
+        <div class="section-header">
+          <span class="section-tag">Why Devista</span>
+          <h2 class="section-h">We don't just build<br/><em>websites.</em></h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card" data-delay="0">
+            <div class="wc-num">01</div>
+            <div class="wc-icon">◈</div>
+            <h3 class="wc-title">Motion First</h3>
+            <p class="wc-desc">Every interaction is choreographed. We treat animation as a design layer, not an afterthought.</p>
+          </div>
+          <div class="why-card" data-delay="1">
+            <div class="wc-num">02</div>
+            <div class="wc-icon">◉</div>
+            <h3 class="wc-title">Award-Level Craft</h3>
+            <p class="wc-desc">9 Awwwards. 4 FWA recognitions. Our work speaks for itself — loudly.</p>
+          </div>
+          <div class="why-card" data-delay="2">
+            <div class="wc-num">03</div>
+            <div class="wc-icon">⬡</div>
+            <h3 class="wc-title">Performance Obsessed</h3>
+            <p class="wc-desc">60fps on every device. Sub-2s load times. Lighthouse 95+. Beauty shouldn't cost speed.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats-section">
+        <div class="stat-item">
+          <span class="stat-n" data-count="127">0</span>
+          <span class="stat-l">Projects Delivered</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-n" data-count="9">0</span>
+          <span class="stat-l">Awwwards Won</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-n" data-count="98">0</span>
+          <span class="stat-l">Client Satisfaction %</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-n" data-count="10">0</span>
+          <span class="stat-l">Years Experience</span>
+        </div>
+      </section>
+
+    </div><!-- /page-home -->
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━
+         PAGE: SERVICES
+    ━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="page" id="page-services" style="display:none">
+      <section class="page-hero-small">
+        <span class="section-tag">What We Offer</span>
+        <h1 class="page-h1">Our <em>Services</em></h1>
+        <p class="page-sub">End-to-end digital craftsmanship — from concept to animated pixel-perfect reality.</p>
+      </section>
+
+      <section class="services-main">
+        <div class="svc-list">
+
+          <div class="svc-row">
+            <div class="svc-row-left">
+              <span class="svc-row-num">01</span>
+              <div class="svc-row-icon">◈</div>
+            </div>
+            <div class="svc-row-center">
+              <h3 class="svc-row-title">Shopify</h3>
+              <p class="svc-row-desc">Conversion-focused, animated landing pages that arrest attention and drive action. We blend persuasive hierarchy with cinematic motion.</p>
+              <div class="svc-tags">
+                <span>GSAP</span><span>Scroll Design</span><span>CRO</span>
+              </div>
+            </div>
+            <div class="svc-row-right">
+              <div class="svc-expand-btn">View →</div>
+            </div>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-row-left">
+              <span class="svc-row-num">02</span>
+              <div class="svc-row-icon">◉</div>
+            </div>
+            <div class="svc-row-center">
+              <h3 class="svc-row-title">Wix</h3>
+              <p class="svc-row-desc">Full corporate presences that communicate authority and trust. Built for performance, refined for aesthetics.</p>
+              <div class="svc-tags">
+                <span>Corporate</span><span>SEO</span><span>Motion</span>
+              </div>
+            </div>
+            <div class="svc-row-right">
+              <div class="svc-expand-btn">View →</div>
+            </div>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-row-left">
+              <span class="svc-row-num">03</span>
+              <div class="svc-row-icon">⬡</div>
+            </div>
+            <div class="svc-row-center">
+              <h3 class="svc-row-title">React Native</h3>
+              <p class="svc-row-desc">Immersive scroll-driven narratives. GSAP + ScrollTrigger experiences that make browsers feel like cinema. Your users won't forget it.</p>
+              <div class="svc-tags">
+                <span>ScrollTrigger</span><span>GSAP</span><span>WebGL</span>
+              </div>
+            </div>
+            <div class="svc-row-right">
+              <div class="svc-expand-btn">View →</div>
+            </div>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-row-left">
+              <span class="svc-row-num">04</span>
+              <div class="svc-row-icon">◎</div>
+            </div>
+            <div class="svc-row-center">
+              <h3 class="svc-row-title">Portfolio Website</h3>
+              <p class="svc-row-desc">Creative portfolios for designers, agencies, and studios that need to be noticed. Minimal, memorable, magnetic.</p>
+              <div class="svc-tags">
+                <span>Portfolio</span><span>Gallery</span><span>Creative</span>
+              </div>
+            </div>
+            <div class="svc-row-right">
+              <div class="svc-expand-btn">View →</div>
+            </div>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-row-left">
+              <span class="svc-row-num">05</span>
+              <div class="svc-row-icon">◌</div>
+            </div>
+            <div class="svc-row-center">
+              <h3 class="svc-row-title">UI / UX Design</h3>
+              <p class="svc-row-desc">Systems that breathe. Interfaces that feel intuitive because they were designed with obsessive human empathy and pixel precision.</p>
+              <div class="svc-tags">
+                <span>Figma</span><span>Design System</span><span>UX Research</span>
+              </div>
+            </div>
+            <div class="svc-row-right">
+              <div class="svc-expand-btn">View →</div>
+            </div>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-row-left">
+              <span class="svc-row-num">06</span>
+              <div class="svc-row-icon">⬟</div>
+            </div>
+            <div class="svc-row-center">
+              <h3 class="svc-row-title">Gsap Website</h3>
+              <p class="svc-row-desc">Luxury e-commerce that sells. Products deserve presentation — we craft shopping experiences that convert through beauty and trust.</p>
+              <div class="svc-tags">
+                <span>Shopify</span><span>E-Comm</span><span>Conversion</span>
+              </div>
+            </div>
+            <div class="svc-row-right">
+              <div class="svc-expand-btn">View →</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PROCESS STRIP -->
+      <section class="process-strip">
+        <div class="section-header" style="padding:0 5vw">
+          <span class="section-tag">How We Work</span>
+          <h2 class="section-h">Our Process</h2>
+        </div>
+        <div class="process-steps">
+          <div class="ps-item">
+            <div class="ps-circle">01</div>
+            <div class="ps-line"></div>
+            <h4 class="ps-title">Discover</h4>
+            <p class="ps-desc">Deep dive into your brand, goals and audience.</p>
+          </div>
+          <div class="ps-item">
+            <div class="ps-circle">02</div>
+            <div class="ps-line"></div>
+            <h4 class="ps-title">Design</h4>
+            <p class="ps-desc">Wireframes to high-fidelity motion prototypes.</p>
+          </div>
+          <div class="ps-item">
+            <div class="ps-circle">03</div>
+            <div class="ps-line"></div>
+            <h4 class="ps-title">Develop</h4>
+            <p class="ps-desc">Production-grade code. 60fps. Lighthouse 95+.</p>
+          </div>
+          <div class="ps-item">
+            <div class="ps-circle">04</div>
+            <div class="ps-line"></div>
+            <h4 class="ps-title">Launch</h4>
+            <p class="ps-desc">Deploy, measure, iterate and evolve.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="page-cta-strip">
+        <h2 class="pcs-h">Ready to build something<br/><em>unforgettable?</em></h2>
+        <button class="cta-primary" data-page="contact">Start a Project ↗</button>
+      </section>
+    </div><!-- /page-services -->
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━
+         PAGE: PROJECTS
+    ━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="page" id="page-projects" style="display:none">
+      <section class="page-hero-small">
+        <span class="section-tag">Selected Work</span>
+        <h1 class="page-h1">Featured <em>Projects</em></h1>
+        <p class="page-sub">A curated selection of our award-winning digital experiences.</p>
+      </section>
+
+      <!-- Filter -->
+      <div class="proj-filter">
+        <button class="pf-btn active" data-filter="all">All</button>
+        <button class="pf-btn" data-filter="web">Web</button>
+        <button class="pf-btn" data-filter="motion">Motion</button>
+        <button class="pf-btn" data-filter="brand">Brand</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <section class="projects-grid" id="projectsGrid">
+
+        <div class="proj-card" data-cat="web motion">
+          <div class="proj-card-img">
+            <div class="proj-img-inner" style="background:linear-gradient(135deg,#0d0820 0%,#1a0a3e 50%,#0a0518 100%)">
+              <div class="proj-mock">
+                <div class="pm-bar" style="width:60%;background:rgba(200,180,255,0.4);height:10px;border-radius:5px;margin-bottom:12px"></div>
+                <div class="pm-bar" style="width:90%;background:rgba(200,180,255,0.2);height:7px;border-radius:4px;margin-bottom:8px"></div>
+                <div class="pm-bar" style="width:75%;background:rgba(200,180,255,0.2);height:7px;border-radius:4px;margin-bottom:20px"></div>
+                <div class="pm-box" style="width:100%;height:130px;background:linear-gradient(135deg,rgba(120,60,220,0.5),rgba(80,30,160,0.3));border-radius:12px"></div>
+              </div>
+            </div>
+            <div class="proj-hover-overlay">
+              <span class="proj-view-btn">View Project ↗</span>
+            </div>
+          </div>
+          <div class="proj-card-info">
+            <div class="pci-left">
+              <h3 class="proj-title">Luminary Brand</h3>
+              <div class="proj-cats"><span>Web</span><span>Motion</span></div>
+            </div>
+            <span class="proj-year">2024</span>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="brand web">
+          <div class="proj-card-img">
+            <div class="proj-img-inner" style="background:linear-gradient(135deg,#001428 0%,#002244 50%,#000e1e 100%)">
+              <div class="proj-mock">
+                <div class="pm-bar" style="width:50%;background:rgba(100,200,255,0.4);height:10px;border-radius:5px;margin-bottom:12px"></div>
+                <div class="pm-bar" style="width:85%;background:rgba(100,200,255,0.2);height:7px;border-radius:4px;margin-bottom:8px"></div>
+                <div class="pm-bar" style="width:65%;background:rgba(100,200,255,0.2);height:7px;border-radius:4px;margin-bottom:20px"></div>
+                <div class="pm-box" style="width:100%;height:130px;background:linear-gradient(135deg,rgba(30,100,200,0.5),rgba(10,60,160,0.3));border-radius:12px"></div>
+              </div>
+            </div>
+            <div class="proj-hover-overlay">
+              <span class="proj-view-btn">View Project ↗</span>
+            </div>
+          </div>
+          <div class="proj-card-info">
+            <div class="pci-left">
+              <h3 class="proj-title">Nexus Agency</h3>
+              <div class="proj-cats"><span>Brand</span><span>Web</span></div>
+            </div>
+            <span class="proj-year">2024</span>
+          </div>
+        </div>
+
+        <div class="proj-card large" data-cat="motion web">
+          <div class="proj-card-img">
+            <div class="proj-img-inner" style="background:linear-gradient(135deg,#001800 0%,#003010 50%,#001200 100%)">
+              <div class="proj-mock">
+                <div class="pm-bar" style="width:70%;background:rgba(100,255,160,0.4);height:10px;border-radius:5px;margin-bottom:12px"></div>
+                <div class="pm-bar" style="width:90%;background:rgba(100,255,160,0.2);height:7px;border-radius:4px;margin-bottom:8px"></div>
+                <div class="pm-bar" style="width:55%;background:rgba(100,255,160,0.2);height:7px;border-radius:4px;margin-bottom:20px"></div>
+                <div class="pm-box" style="width:100%;height:160px;background:linear-gradient(135deg,rgba(30,180,80,0.5),rgba(10,120,50,0.3));border-radius:12px"></div>
+              </div>
+            </div>
+            <div class="proj-hover-overlay">
+              <span class="proj-view-btn">View Project ↗</span>
+            </div>
+          </div>
+          <div class="proj-card-info">
+            <div class="pci-left">
+              <h3 class="proj-title">Verdant SaaS Platform</h3>
+              <div class="proj-cats"><span>Motion</span><span>Web</span><span>GSAP</span></div>
+            </div>
+            <span class="proj-year">2023</span>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="brand">
+          <div class="proj-card-img">
+            <div class="proj-img-inner" style="background:linear-gradient(135deg,#1a0800 0%,#3a1500 50%,#120600 100%)">
+              <div class="proj-mock">
+                <div class="pm-bar" style="width:55%;background:rgba(255,200,80,0.4);height:10px;border-radius:5px;margin-bottom:12px"></div>
+                <div class="pm-bar" style="width:80%;background:rgba(255,200,80,0.2);height:7px;border-radius:4px;margin-bottom:8px"></div>
+                <div class="pm-bar" style="width:70%;background:rgba(255,200,80,0.2);height:7px;border-radius:4px;margin-bottom:20px"></div>
+                <div class="pm-box" style="width:100%;height:130px;background:linear-gradient(135deg,rgba(200,100,20,0.5),rgba(160,70,10,0.3));border-radius:12px"></div>
+              </div>
+            </div>
+            <div class="proj-hover-overlay">
+              <span class="proj-view-btn">View Project ↗</span>
+            </div>
+          </div>
+          <div class="proj-card-info">
+            <div class="pci-left">
+              <h3 class="proj-title">Obsidian Luxury</h3>
+              <div class="proj-cats"><span>Brand</span><span>E-Comm</span></div>
+            </div>
+            <span class="proj-year">2023</span>
+          </div>
+        </div>
+
+        <div class="proj-card" data-cat="motion">
+          <div class="proj-card-img">
+            <div class="proj-img-inner" style="background:linear-gradient(135deg,#1a0020 0%,#340040 50%,#120016 100%)">
+              <div class="proj-mock">
+                <div class="pm-bar" style="width:65%;background:rgba(255,100,180,0.4);height:10px;border-radius:5px;margin-bottom:12px"></div>
+                <div class="pm-bar" style="width:85%;background:rgba(255,100,180,0.2);height:7px;border-radius:4px;margin-bottom:8px"></div>
+                <div class="pm-bar" style="width:72%;background:rgba(255,100,180,0.2);height:7px;border-radius:4px;margin-bottom:20px"></div>
+                <div class="pm-box" style="width:100%;height:130px;background:linear-gradient(135deg,rgba(200,30,120,0.5),rgba(160,10,90,0.3));border-radius:12px"></div>
+              </div>
+            </div>
+            <div class="proj-hover-overlay">
+              <span class="proj-view-btn">View Project ↗</span>
+            </div>
+          </div>
+          <div class="proj-card-info">
+            <div class="pci-left">
+              <h3 class="proj-title">Aurora Motion Reel</h3>
+              <div class="proj-cats"><span>Motion</span><span>GSAP</span></div>
+            </div>
+            <span class="proj-year">2023</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Testimonials -->
+      <section class="testimonials-section">
+        <div class="section-header">
+          <span class="section-tag">Client Love</span>
+          <h2 class="section-h">What they <em>say</em></h2>
+        </div>
+        <div class="test-wrap">
+          <div class="test-card-slide active" id="tc0">
+            <div class="tc-quote">"</div>
+            <p class="tc-text">AXIOM didn't just build us a website — they created an experience. The animations alone drove a 40% increase in time-on-page within the first month of launch.</p>
+            <div class="tc-author">
+              <div class="tc-avatar">SR</div>
+              <div>
+                <span class="tc-name">Sana Rauf</span>
+                <span class="tc-role">CEO, Luminary Cosmetics</span>
+              </div>
+            </div>
+          </div>
+          <div class="test-card-slide" id="tc1">
+            <div class="tc-quote">"</div>
+            <p class="tc-text">We won Awwwards SOTD within 48 hours of launch. Devista's scroll experience is genuinely the most impressive thing I've seen in a browser.</p>
+            <div class="tc-author">
+              <div class="tc-avatar">JK</div>
+              <div>
+                <span class="tc-name">Jake Kowalski</span>
+                <span class="tc-role">Creative Director, Nexus Studio</span>
+              </div>
+            </div>
+          </div>
+          <div class="test-card-slide" id="tc2">
+            <div class="tc-quote">"</div>
+            <p class="tc-text">15 agencies over my career. Devista is in a completely different league. Their obsession with the craft is evident in every single detail.</p>
+            <div class="tc-author">
+              <div class="tc-avatar">MP</div>
+              <div>
+                <span class="tc-name">Maria Petrova</span>
+                <span class="tc-role">Founder, Verdant SaaS</span>
+              </div>
+            </div>
+          </div>
+          <div class="test-nav">
+            <button class="tn-btn" id="tPrev">←</button>
+            <button class="tn-btn" id="tNext">→</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-projects -->
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━
+         PAGE: ABOUT
+    ━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="page" id="page-about" style="display:none">
+      <section class="page-hero-small">
+        <span class="section-tag">Who We Are</span>
+        <h1 class="page-h1">About <em>Devista</em></h1>
+        <p class="page-sub">A studio of obsessives. We believe digital experiences should move you — literally.</p>
+      </section>
+
+      <section class="about-manifesto">
+        <div class="am-left">
+          <p class="am-big-line">Motion is not decoration —</p>
+          <p class="am-big-line accent-line">it is the message.</p>
+        </div>
+        <div class="am-right">
+          <p class="am-body">Founded in 2015, Devista has grown from a two-person animation studio into one of the most recognized digital craft studios in the world. Our work has been featured on Awwwards, FWA, CSS Design Awards, and Webby Awards.</p>
+          <p class="am-body" style="margin-top:1.5rem">We don't separate design from development. Our team speaks both languages fluently — which is why our animations feel like they were drawn by designers, not programmed by engineers.</p>
+        </div>
+      </section>
+
+      <section class="values-section">
+        <div class="section-header">
+          <span class="section-tag">Our Values</span>
+          <h2 class="section-h">What drives us</h2>
+        </div>
+        <div class="values-grid">
+          <div class="val-card"><h4>Craft Over Speed</h4><p>We take time to get it exactly right. Every easing curve, every transition delay — intentional.</p></div>
+          <div class="val-card"><h4>Honesty First</h4><p>We tell clients what they need to hear, not just what they want. That's why they come back.</p></div>
+          <div class="val-card"><h4>Always Evolving</h4><p>GSAP 3, WebGL, AI-assisted animation — we master new tools before our clients need them.</p></div>
+          <div class="val-card"><h4>Partnership Model</h4><p>We're not vendors. We're embedded creative partners invested in your long-term success.</p></div>
+        </div>
+      </section>
+
+      <section class="team-section">
+        <div class="section-header">
+          <span class="section-tag">The Team</span>
+          <h2 class="section-h">Meet the <em>makers</em></h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)">AR</div>
+            <h4 class="team-name">Alex Reeves</h4>
+            <span class="team-role">Founder & Creative Director</span>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#0891b2,#0e7490)">MK</div>
+            <h4 class="team-name">Maya Kowalski</h4>
+            <span class="team-role">Lead Motion Engineer</span>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#059669,#047857)">JS</div>
+            <h4 class="team-name">Jonas Stern</h4>
+            <span class="team-role">Senior GSAP Developer</span>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#d97706,#b45309)">PP</div>
+            <h4 class="team-name">Priya Patel</h4>
+            <span class="team-role">UX Design Lead</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="awards-section">
+        <div class="section-header">
+          <span class="section-tag">Recognition</span>
+          <h2 class="section-h">Awards &amp; <em>Honors</em></h2>
+        </div>
+        <div class="awards-list">
+          <div class="award-row"><span class="aw-name">Awwwards SOTD</span><span class="aw-count">× 9</span></div>
+          <div class="award-row"><span class="aw-name">FWA of the Day</span><span class="aw-count">× 4</span></div>
+          <div class="award-row"><span class="aw-name">CSS Design Awards</span><span class="aw-count">× 12</span></div>
+          <div class="award-row"><span class="aw-name">Webby Award Honoree</span><span class="aw-count">× 3</span></div>
+          <div class="award-row"><span class="aw-name">Awwwards Developer Award</span><span class="aw-count">× 2</span></div>
+        </div>
+      </section>
+    </div><!-- /page-about -->
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━
+         PAGE: CONTACT
+    ━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="page" id="page-contact" style="display:none">
+      <section class="page-hero-small">
+        <span class="section-tag">Get In Touch</span>
+        <h1 class="page-h1">Let's Build<br/><em>Together.</em></h1>
+        <p class="page-sub">Tell us about your project. We'll get back within 24 hours.</p>
+      </section>
+
+      <section class="contact-section">
+        <div class="contact-left">
+          <div class="contact-info-block">
+            <span class="cib-label">Email Us</span>
+            <a class="cib-val" href="mailto:hello@devista.studio">hello@devista.studio</a>
+          </div>
+          <div class="contact-info-block">
+            <span class="cib-label">Call Us</span>
+            <a class="cib-val" href="tel:+919999999999">+91 99999 99999</a>
+          </div>
+          <div class="contact-info-block">
+            <span class="cib-label">Based In</span>
+            <span class="cib-val">Chennai, Tamil Nadu, India</span>
+          </div>
+          <div class="contact-social">
+            <span class="cs-label">Follow Along</span>
+            <div class="cs-links">
+              <a href="#" class="cs-link">Twitter ↗</a>
+              <a href="#" class="cs-link">Instagram ↗</a>
+              <a href="#" class="cs-link">Dribbble ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <form class="contact-form" id="contactForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="clientName">Your Name *</label>
+                <input class="form-input" type="text" id="clientName" name="name" placeholder="John Doe" required/>
+                <span class="form-err" id="err-name"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clientEmail">Email Address *</label>
+                <input class="form-input" type="email" id="clientEmail" name="email" placeholder="john@company.com" required/>
+                <span class="form-err" id="err-email"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Services Needed *</label>
+              <div class="service-checkboxes">
+                <label class="sc-item"><input type="checkbox" name="service" value="Landing Page Design"/><span>Landing Page Design</span></label>
+                <label class="sc-item"><input type="checkbox" name="service" value="Business Website"/><span>Business Website</span></label>
+                <label class="sc-item"><input type="checkbox" name="service" value="Motion Experience"/><span>Motion Experience</span></label>
+                <label class="sc-item"><input type="checkbox" name="service" value="Portfolio Website"/><span>Portfolio Website</span></label>
+                <label class="sc-item"><input type="checkbox" name="service" value="UI/UX Design"/><span>UI / UX Design</span></label>
+                <label class="sc-item"><input type="checkbox" name="service" value="E-Commerce"/><span>E-Commerce</span></label>
+              </div>
+              <span class="form-err" id="err-service"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="clientBudget">Budget Range</label>
+                <select class="form-input form-select" id="clientBudget" name="budget">
+                  <option value="">Select budget range</option>
+                  <option value="5k-10k">₹5K – ₹10K</option>
+                  <option value="10k-25k">₹10K – ₹25K</option>
+                  <option value="25k-50k">₹25K – ₹50K</option>
+                  <option value="50k+">₹50K+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clientTimeline">Timeline</label>
+                <select class="form-input form-select" id="clientTimeline" name="timeline">
+                  <option value="">Select timeline</option>
+                  <option value="asap">ASAP</option>
+                  <option value="1month">Within 1 month</option>
+                  <option value="3months">1–3 months</option>
+                  <option value="flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="clientFeedback">Your Message / Project Brief *</label>
+              <textarea class="form-input form-textarea" id="clientFeedback" name="message" placeholder="Tell us about your project — the goals, the vibe, the vision..." required rows="5"></textarea>
+              <span class="form-err" id="err-message"></span>
+            </div>
+
+            <button type="submit" class="form-submit" id="formSubmit">
+              <span class="fs-text">Send Message</span>
+              <span class="fs-arrow">↗</span>
+            </button>
+
+          </form>
+
+          <!-- Success message -->
+          <div class="form-success" id="formSuccess">
+            <div class="fs-icon">✓</div>
+            <h3>Message Received!</h3>
+            <p>Thanks for reaching out. We'll get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </section>
+    </div><!-- /page-contact -->
+
+  </div><!-- /pages-wrapper -->
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer id="site-footer">
+    <div class="footer-top">
+      <div class="footer-logo">Devista<span class="logo-dot accent">.</span></div>
+      <div class="footer-links">
+        <button data-page="home">Home</button>
+        <button data-page="services">Services</button>
+        <button data-page="projects">Projects</button>
+        <button data-page="about">About</button>
+        <button data-page="contact">Contact</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Devista Studio. All rights reserved.</span>
+      <span class="footer-tagline">Crafted with obsession.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
